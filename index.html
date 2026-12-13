@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token</title>
+<meta name="theme-color" content="#0a0a0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="veil"><div class="pulse"></div></div>
+
+<header class="top">
+  <a class="brand" href="./">
+    <img id="logo" alt="" hidden>
+    <span id="name">—</span>
+  </a>
+  <nav id="nav">
+    <a id="lnBuy" target="_blank" rel="noopener">Buy</a>
+    <a id="lnChart" target="_blank" rel="noopener">DexScreener</a>
+    <a id="lnScan" target="_blank" rel="noopener">BscScan</a>
+  </nav>
+  <button class="ca" id="ca" type="button" title="Copy contract address">
+    <b id="sym">$—</b><span id="caAddr"></span>
+    <svg viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg>
+  </button>
+</header>
+
+<section class="stats">
+  <div class="stat"><div class="k">Price</div><div class="v" id="price">—</div><div class="s" id="change">&nbsp;</div></div>
+  <div class="stat"><div class="k">Market cap</div><div class="v" id="mcap">—</div><div class="s" id="fdv">&nbsp;</div></div>
+  <div class="stat"><div class="k">Volume 24h</div><div class="v" id="vol">—</div><div class="s" id="txns">&nbsp;</div></div>
+  <div class="stat"><div class="k">Liquidity</div><div class="v" id="liq">—</div><div class="s" id="pool">&nbsp;</div></div>
+  <div class="stat burn"><div class="k">Burned</div><div class="v" id="burn">—</div><div class="s" id="burnS">&nbsp;</div></div>
+  <div class="stat"><div class="k">Total supply</div><div class="v" id="supply">—</div><div class="s" id="live"><i class="dot"></i>live</div></div>
+</section>
+
+<div class="main">
+  <section class="chart">
+    <div class="tf" id="tf">
+      <button data-tf="minute:1" aria-pressed="true">1m</button>
+      <button data-tf="minute:5">5m</button>
+      <button data-tf="minute:15">15m</button>
+      <button data-tf="hour:1">1h</button>
+      <button data-tf="hour:4">4h</button>
+      <button data-tf="day:1">1D</button>
+    </div>
+    <div id="cv"></div>
+    <div class="empty" id="empty" hidden></div>
+  </section>
+  <aside class="feed">
+    <div class="fh"><span>Trades</span><span class="fc" id="fc"></span></div>
+    <div class="fl" id="fl"></div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="legend">
+    <span><i class="sq up"></i>Buy</span>
+    <span><i class="sq dn"></i>Sell</span>
+    <span><i class="sq bn"></i>Burned to dead address</span>
+  </div>
+  <div class="links" id="links"></div>
+</footer>
+
+<script src="https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
